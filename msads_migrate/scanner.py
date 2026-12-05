@@ -6,6 +6,7 @@ import fnmatch
 import json
 import os
 import re
+import stat as stat_mod
 from pathlib import Path
 from typing import List, Optional, Sequence, Set, Tuple
 
@@ -169,17 +170,22 @@ def scan_file(
         return [], None, False
 
     try:
-        stat = path.stat()
+        st = path.lstat()
     except OSError as exc:
         return [], FileError(rel_path, str(exc)), False
 
-    if stat.st_size > max_bytes:
+    # Only regular files: never follow symlinks (they can point outside the
+    # scanned tree) and never open FIFOs/devices (they can block or never end).
+    if not stat_mod.S_ISREG(st.st_mode) or st.st_size > max_bytes:
         return [], None, False
 
     try:
-        raw_bytes = path.read_bytes()
+        with open(path, "rb") as fh:
+            raw_bytes = fh.read(max_bytes + 1)  # enforce the cap while reading
     except OSError as exc:
         return [], FileError(rel_path, str(exc)), False
+    if len(raw_bytes) > max_bytes:
+        return [], None, False
 
     if b"\x00" in raw_bytes[:8192]:
         return [], None, False
