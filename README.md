@@ -45,3 +45,7 @@ This is the free lite edition: dependency and endpoint checks. The paid [Microso
 Pattern scanner, not a compiler: dynamically built URLs or calls hidden in wrappers can be missed. It does not rewrite code. Independent project, not affiliated with or endorsed by Microsoft.
 
 MIT licensed.
+
+## Other dated API shutdowns
+
+The [API Sunset Tracker](https://prajwalsaggurthi.github.io/api-sunset-tracker/) lists every dated shutdown we track (OpenAI, Google, Shopify, Apple, Microsoft), each with its vendor source and a free scanner.
