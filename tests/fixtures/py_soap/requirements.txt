@@ -1,0 +1,2 @@
+bingads==13.0.19
+suds-jurko==0.6

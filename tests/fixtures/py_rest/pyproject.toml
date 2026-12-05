@@ -1,0 +1,6 @@
+[project]
+name = "py-rest-sample"
+version = "0.1.0"
+dependencies = [
+    "msads>=13.0.31",
+]

@@ -1,0 +1,7 @@
+{
+  "name": "example/php-old",
+  "require": {
+    "php": "^8.1",
+    "microsoft/bingads": "^13.0"
+  }
+}
